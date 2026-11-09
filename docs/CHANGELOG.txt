@@ -24,6 +24,14 @@ needs please refer to https://devdocs.prestashop.com/ for more information.
 Changelog for PrestaShop 9
 
 ####################################
+#   v9.1.6 - Touxten community fork (2026-11-09)
+####################################
+
+Based on PrestaShop 9.1.5. Backports the security and bug fixes published
+in PrestaShop 9.2.1, with dependency updates for the 9.1 branch.
+Upstream release notes: https://github.com/PrestaShop/PrestaShop/releases/tag/9.2.1
+
+####################################
 #   v9.1.5 - (2026-08-12)
 ####################################
 

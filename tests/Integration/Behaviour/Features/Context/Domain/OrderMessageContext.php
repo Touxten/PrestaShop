@@ -8,6 +8,11 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Behaviour\Features\Context\Domain;
 
+use Behat\Gherkin\Node\TableNode;
+use Context;
+use CustomerMessage;
+use CustomerThread;
+use Order;
 use OrderMessage;
 use PrestaShop\PrestaShop\Core\Domain\Order\Query\GetOrderForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderForViewing;
@@ -126,6 +131,52 @@ class OrderMessageContext extends AbstractDomainFeatureContext
         }
         if (!$messageFound) {
             throw new RuntimeException(sprintf('Message "%s" not found in Order #%s messages', $messageContent, $orderId));
+        }
+    }
+
+    /**
+     * @When an employee replies to the latest message of order :orderReference in the same second
+     */
+    public function replyInSameSecond(string $orderReference): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+        $messages = CustomerThread::getCustomerMessagesOrder($order->id_customer, $order->id);
+        $reply = new CustomerMessage();
+        $reply->id_customer_thread = (int) $messages[0]['id_customer_thread'];
+        $reply->id_employee = (int) Context::getContext()->employee->id;
+        $reply->message = 'Reply';
+        $reply->date_add = $reply->date_upd = $messages[0]['date_add'];
+        $reply->add(false);
+    }
+
+    /**
+     * @Then the messages of order :orderReference should be, from the most recent:
+     *
+     * @param string $orderReference
+     * @param TableNode $table
+     *
+     * @throws RuntimeException
+     */
+    public function assertOrderMessagesOrder(string $orderReference, TableNode $table): void
+    {
+        $orderId = SharedStorage::getStorage()->get($orderReference);
+
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        $actualAuthors = [];
+        foreach ($orderForViewing->getMessages()->getMessages() as $orderMessageForViewing) {
+            $actualAuthors[] = $orderMessageForViewing->getEmployeeId() ? 'employee' : 'customer';
+        }
+        $expectedAuthors = array_column($table->getColumnsHash(), 'author');
+
+        if ($actualAuthors !== $expectedAuthors) {
+            throw new RuntimeException(sprintf(
+                'Order #%s messages are ordered as [%s], expected [%s]',
+                $orderId,
+                implode(', ', $actualAuthors),
+                implode(', ', $expectedAuthors)
+            ));
         }
     }
 

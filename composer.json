@@ -26,7 +26,6 @@
         "ext-openssl": "*",
         "ext-simplexml": "*",
         "ext-zip": "*",
-        "api-platform/core": "^3.4",
         "beberlei/doctrineextensions": "^1.0",
         "bjeavons/zxcvbn-php": "^1.4",
         "composer/ca-bundle": "^1.0",
@@ -53,7 +52,8 @@
         "nikic/php-parser": "^4.0",
         "nyholm/psr7": "^1.8",
         "pelago/emogrifier": "^7.0.0",
-        "phpoffice/phpspreadsheet": "^1.19",
+        "phpoffice/phpspreadsheet": "^1.30.5",
+        "prestashop/api-platform-core": "^3.4.18",
         "prestashop/autoload": "^1.0.2",
         "prestashop/blockreassurance": "^5",
         "prestashop/blockwishlist": "^3.0",
@@ -88,7 +88,7 @@
         "prestashop/ps_dataprivacy": "^2.0",
         "prestashop/ps_distributionapiclient": "^2.1",
         "prestashop/ps_emailalerts": "^3",
-        "prestashop/ps_emailsubscription": "^2.7",
+        "prestashop/ps_emailsubscription": "^3.0",
         "prestashop/ps_facetedsearch": "^4.0.0",
         "prestashop/ps_faviconnotificationbo": "^2",
         "prestashop/ps_featuredproducts": "^3",
@@ -207,6 +207,10 @@
         "vincentlanglet/twig-cs-fixer": "^3.1"
     },
     "repositories": {
+        "api-platform-core": {
+            "type": "vcs",
+            "url": "https://github.com/PrestaShop/api-platform-core"
+        },
         "php-sql-parser": {
             "type": "vcs",
             "url": "https://github.com/PrestaShop/PHP-SQL-Parser"
