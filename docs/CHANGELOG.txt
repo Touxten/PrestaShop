@@ -32,7 +32,17 @@ Backport PR #43419: normalize backslashes before parsing URL hosts in
 Tools::extractHost, preventing the demonstrated external redirect bypass.
 Source: https://github.com/PrestaShop/PrestaShop/pull/43419
 Upstream revision: 6ea9daf0cc755743c4211ea8c0d8b1552a97be22 (unmerged).
-Includes the upstream regression tests. No override or database migration.
+Also backports PR #43525 (merged upstream): constrain logout redirects to
+configured shop domains and rebuild them on the current shop origin.
+Source: https://github.com/PrestaShop/PrestaShop/pull/43525
+Upstream revision: 8094b711b45f47005e5bc29ed7ca209b94c4fd13.
+Also backports PR #43579 (unmerged): normalize malformed back parameters
+in customer forms and validate their types before redirecting.
+Source: https://github.com/PrestaShop/PrestaShop/pull/43579
+Upstream revision: 70b4260f1e784160926962c447d79304924c5059.
+Includes relevant upstream regression tests. CustomerLoginForm context
+adapted to 9.1 without importing the unrelated develop password change.
+No override or database migration.
 
 ####################################
 #   v9.1.6 - Touxten community fork (2026-11-09)
