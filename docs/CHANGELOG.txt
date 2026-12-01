@@ -24,6 +24,17 @@ needs please refer to https://devdocs.prestashop.com/ for more information.
 Changelog for PrestaShop 9
 
 ####################################
+#   v9.1.7 - Thomas Roux community fork (2026-12-01)
+####################################
+
+Based on the unofficial 9.1.6 community release.
+Backport PR #43419: normalize backslashes before parsing URL hosts in
+Tools::extractHost, preventing the demonstrated external redirect bypass.
+Source: https://github.com/PrestaShop/PrestaShop/pull/43419
+Upstream revision: 6ea9daf0cc755743c4211ea8c0d8b1552a97be22 (unmerged).
+Includes the upstream regression tests. No override or database migration.
+
+####################################
 #   v9.1.6 - Touxten community fork (2026-11-09)
 ####################################
 
