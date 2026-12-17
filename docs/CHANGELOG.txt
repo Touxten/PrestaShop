@@ -24,6 +24,18 @@ needs please refer to https://devdocs.prestashop.com/ for more information.
 Changelog for PrestaShop 9
 
 ####################################
+#   v9.1.8 - Thomas Roux community fork (2026-12-17)
+####################################
+
+Based on the unofficial 9.1.7 community release.
+Backport the debug tools access hardening from upstream commit
+88392546f0668c1c0100cc300ea1ec0085a617a4, also included in PrestaShop 9.2.2.
+The back-office profiler requires employee authentication. Admin API debug
+tools and profiling are disabled unless debug security is explicitly disabled.
+Includes upstream unit and integration tests. No override or database migration.
+Release compiled with --distribution=okom3pom.
+
+####################################
 #   v9.1.7 - Thomas Roux community fork (2026-12-01)
 ####################################
 
